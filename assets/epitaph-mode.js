@@ -140,9 +140,33 @@
       try { global.location.reload(); } catch (x) { /* ignore */ }
     });
   }
+  // ---- offline copy, author only (sw.js at the site root). Readers get no service worker and no install prompt; a browser that
+  // stops being the author's has its copy removed on the next page load. Not on file:// (service workers can't run there).
+  const SCRIPT_SRC = global.document && global.document.currentScript && global.document.currentScript.src;
+  function wireOffline() {
+    const nav = global.navigator, doc = global.document;
+    if (!nav || !nav.serviceWorker || !doc || !SCRIPT_SRC || !global.isSecureContext) return;
+    const root = new URL('../', SCRIPT_SRC).href;           // this script lives in assets/
+    if (isAuthor()) {
+      if (doc.head && !doc.querySelector('link[rel="manifest"]')) {
+        const l = doc.createElement('link'); l.rel = 'manifest'; l.href = root + 'manifest.webmanifest'; doc.head.appendChild(l);
+      }
+      const go = () => nav.serviceWorker.register(root + 'sw.js', { scope: root }).catch(() => {});
+      if (doc.readyState === 'complete') go(); else global.addEventListener('load', go);
+    } else {
+      nav.serviceWorker.getRegistrations().then(rs => {
+        const mine = rs.filter(r => r.scope === root);
+        if (!mine.length) return;
+        mine.forEach(r => r.unregister());
+        if (global.caches) global.caches.keys().then(ks => ks.filter(k => k.startsWith('epitaph-offline-')).forEach(k => global.caches.delete(k)));
+      }).catch(() => {});
+    }
+  }
+
   fromAddress();
   apply();
   wireTypedSwitch();
+  wireOffline();
   if (global.document) {
     if (global.document.readyState === 'loading') global.document.addEventListener('DOMContentLoaded', mountTag); else mountTag();
     onChange(drawTag);
