@@ -12,7 +12,7 @@
 const VERSION = 'epitaph-offline-v1';
 const PAGES = ['./', 'index.html', 'dossier.html', 'atlas-3d.html', 'read.html', 'powers.html', 'muses.html',
   'sites/aurelia.html', 'sites/hollow-reach.html', '404.html'];
-const EXTRA = ['favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'chapters/index.json', 'published/epitaph-data.js'];
+const EXTRA = ['favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'chapters/index.json', 'published/epitaph-data.js'];
 const LIBS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com'];
 const NAV_TIMEOUT = 6000;   // a page waits this long for the network before falling back to the saved copy (weak signal)
 
