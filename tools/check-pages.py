@@ -24,7 +24,7 @@ for f in SCENES:
 m = (ROOT / 'muses.html').read_text(encoding='utf-8')
 if 'noindex' not in m: bad('muses.html: not marked noindex')
 
-for f in ['favicon.svg', '404.html', 'robots.txt', 'sitemap.xml', 'social.png']:
+for f in ['favicon.svg', '404.html', 'robots.txt', 'sitemap.xml', 'social.png', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png']:
     if not (ROOT / f).exists(): bad(f'{f}: missing')
 png = ROOT / 'social.png'
 if png.exists():
