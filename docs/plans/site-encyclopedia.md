@@ -121,7 +121,7 @@ It should show how deeply the world has been thought through, not just list plac
 
 - [x] **6.1 From the map.** Clicking a grave or city dot offers "Read the entry" (next to the close-up); the record panel links to it.
 - [x] **6.2 From the Dossier.** A character's locations link to the place entries.
-- [~] **6.3 With the Creature Log.** The Beasts tab and the log's Range tab link both ways (needs Creature Log Phase 1).
+- [x] **6.3 With the Creature Log.** The Beasts tab and the log's Range tab link both ways (needs Creature Log Phase 1).
 - [ ] **6.4 Resources from creatures.** A resource can name its creature source (hides, venom, bone); show it on both sides.
 
 ## Phase 7 — Finish
@@ -167,6 +167,8 @@ When the user says "get back to it" / "back to the plan":
 ## Tweak log
 
 Newest first. One line each: date, what changed, and what it does to the plan.
+
+- 2026-11-30 — **6.3 ticked (Sonnet), checked not rebuilt.** The log's half was built in Creature Log 6.1: its Range tab and place form call `EpitaphSites.creaturePlaces` and link each place to its entry (`data-open-entry`), and the `site-beast` check warns when a Beasts-tab creature id is missing from the log. Both sides link. **Left: 6.4 only, which needs a schema decision from the user** (how a site's Economy resource names its creature source).
 
 - 2026-11-22 — **7.3 done (Sonnet). The plan is finished except what waits on the Creature Log.** An overview section at the top of CHANGES.md (what's where, who sees it, editing, data, checks, tests), the terminal `help` and the book's hint line now mention Relations and What-ifs, a Status block at the top of this plan, and honest statuses on the three part-done steps: **0.2 closed** (the book, Atlas, index, entry, ring, Politics arcs and snapshot all follow the reader's chapter), **0.3** waits on the creature handler, **1.2** lists what's still empty (Beasts on all six sites, Foreign on two). The 13 Node suites that need no private data moved into `tools/site-tests/` with portable paths and a runner (245 checks); the two that need the private drafts file, and the one-off old-versus-new proof for 7.2, stay out of the repo.
 - 2026-11-22 — **7.2 done (Sonnet).** Measured before touching anything, and it was worth it: with the real timeline the reader's index took **0.8 s at today's 44 places, 40 s at 300** (author view quadratic too), because every place re-asked every other place the same questions and each ask re-parsed the timeline (the hidden-name scrub rebuilt its whole list per text). Added `EpitaphSites.bulk(fn)`, a scope in which answers that can't change during one operation are computed once (event reached, place reached, the chapter, the hidden-name pattern, every place's ties in one pass); the index, the web, the blocs and the creature lookup use it. Reader's index now 10 ms / 34 ms / 84 ms / ~150 ms at 44 / 300 / 1,000 / 2,000 places. **Proved identical to the old code on random data (90 comparisons)**, plus every earlier suite. **Lazy-loading the view scripts was dropped:** 3–5 ms of a ~300 ms load, so it would buy nothing for a load-order risk (the entry registers the place-link handler when it loads); the views already build only when opened. The publisher's own loops weren't touched (not slow at this size). Next: 7.3, docs (Sonnet).
